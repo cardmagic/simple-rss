@@ -53,6 +53,24 @@ class EncodingTest < Test::Unit::TestCase
     assert_equal Encoding::UTF_8, rss.items.first.title.encoding, "Item title should be UTF-8"
   end
 
+  def test_binary_utf8_feed_with_non_ascii_text
+    xml = <<~XML.b.freeze
+      <?xml version="1.0" encoding="UTF-8"?>
+      <rss version="2.0">
+        <channel>
+          <title>Café</title>
+          <item><description>It’s an example</description></item>
+        </channel>
+      </rss>
+    XML
+
+    rss = SimpleRSS.parse(xml)
+
+    assert_equal "Café", rss.title
+    assert_equal "It’s an example", rss.items.first.description
+    assert_equal Encoding::ASCII_8BIT, xml.encoding
+  end
+
   def test_consistent_encoding_with_and_without_percent
     # Issue #28: CGI.unescape returns UTF-8, but without '%' we got ASCII-8BIT
     xml_with_percent = <<~XML.b

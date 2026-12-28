@@ -7,6 +7,9 @@ repository begins with a 1.1 import, so earlier releases are not reconstructed.
 
 ## Unreleased
 
+- Fix `SimpleRSS.parse` raising `Encoding::UndefinedConversionError` on binary
+  strings containing UTF-8 RSS or Atom text, such as HTTP response bodies.
+
 ## 2.3.0 - 2026-09-14
 
 - Reject non-string discovery inputs with `PolicyError` instead of

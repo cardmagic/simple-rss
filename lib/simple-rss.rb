@@ -375,6 +375,11 @@ class SimpleRSS # rubocop:disable Metrics/ClassLength
 
   # @rbs () -> void
   def parse_xml
+    if @source.encoding == Encoding::BINARY
+      utf8 = @source.dup.force_encoding(Encoding::UTF_8)
+      @source = utf8 if utf8.valid_encoding?
+    end
+
     raise SimpleRSSError, "Poorly formatted feed" unless @source =~ %r{<(channel|feed).*?>.*?</(channel|feed)>|<(channel|feed)\b[^>]*?/\s*>}mi
 
     # Feed's title and link
