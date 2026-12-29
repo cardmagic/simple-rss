@@ -2,6 +2,7 @@
 
 require "uri"
 require "date"
+require "time"
 
 class SimpleRSS::JsonEntryNormalizer
   RFC3339_TIMESTAMP = /\A\d{4}-\d{2}-\d{2}[tT]
@@ -69,7 +70,14 @@ class SimpleRSS::JsonEntryNormalizer
   def read_date(source, field)
     value = @item[source]
     return if value.nil?
-    return DateTime.rfc3339(value, Date::GREGORIAN).to_time if value.is_a?(String) && value.match?(RFC3339_TIMESTAMP)
+
+    if value.is_a?(String) && value.match?(RFC3339_TIMESTAMP)
+      # Time.iso8601 normalizes invalid dates; validate on the Gregorian calendar first.
+      Date.iso8601(value[0, 10].to_s, Date::GREGORIAN)
+      # Preserve DateTime.rfc3339 leap-second clamping and fixed-offset Time behavior.
+      time = Time.iso8601(value.sub(/:60(?=[.zZ+-])/, ":59"))
+      return time.getlocal(time.utc_offset)
+    end
 
     issue(field, :invalid_date, value, source)
     nil

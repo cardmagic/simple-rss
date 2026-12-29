@@ -224,6 +224,15 @@ class JsonFeedTest < Test::Unit::TestCase
     assert_equal :invalid_date, entry.issues.first[:code]
   end
 
+  def test_rfc3339_preserves_leap_second_and_zero_offset_behavior
+    entry = parse_items([{ id: "1", content_text: "Hi", date_published: "2026-09-01t23:59:60.5z" }]).normalized_entries.first
+
+    assert_equal Time.utc(2026, 9, 1, 23, 59, 59.5), entry.published_at
+    assert_equal 0, entry.published_at.utc_offset
+    assert_equal false, entry.published_at.utc?
+    assert_empty entry.issues
+  end
+
   def test_raw_and_serialized_representations_are_explicit_and_immutable
     feed = fixture("1_1")
     before = feed.to_json
