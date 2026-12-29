@@ -71,7 +71,8 @@ class SimpleRSS::JsonEntryNormalizer
     value = @item[source]
     return if value.nil?
 
-    if value.is_a?(String) && value.match?(RFC3339_TIMESTAMP)
+    # Match the default length limit of the previous parser.
+    if value.is_a?(String) && value.length <= 128 && value.match?(RFC3339_TIMESTAMP)
       # Time.iso8601 normalizes invalid dates; validate on the Gregorian calendar first.
       Date.iso8601(value[0, 10].to_s, Date::GREGORIAN)
       # Preserve DateTime.rfc3339 leap-second clamping and fixed-offset Time behavior.

@@ -224,6 +224,17 @@ class JsonFeedTest < Test::Unit::TestCase
     assert_equal :invalid_date, entry.issues.first[:code]
   end
 
+  def test_rfc3339_limits_timestamp_length
+    prefix = "2026-01-01T00:00:00."
+    valid = parse_items([{ id: "1", content_text: "Hi", date_published: prefix + ("1" * 107) + "Z" }]).normalized_entries.first
+    invalid = parse_items([{ id: "2", content_text: "Hi", date_published: prefix + ("1" * 108) + "Z" }]).normalized_entries.first
+
+    assert_not_nil valid.published_at
+    assert_empty valid.issues
+    assert_nil invalid.published_at
+    assert_equal :invalid_date, invalid.issues.first[:code]
+  end
+
   def test_rfc3339_preserves_leap_second_and_zero_offset_behavior
     entry = parse_items([{ id: "1", content_text: "Hi", date_published: "2026-09-01t23:59:60.5z" }]).normalized_entries.first
 
