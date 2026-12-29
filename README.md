@@ -184,7 +184,7 @@ feeds are also parseable.
 
 Discovery makes one request plus permitted redirects. It never guesses paths,
 executes scripts, fetches candidate feeds, follows pagination, or crawls links.
-The [discovery example](examples/discover.rb) prints every candidate:
+The [discovery example](https://github.com/cardmagic/simple-rss/blob/master/examples/discover.rb) prints every candidate:
 
 ```bash
 ruby -Ilib examples/discover.rb https://example.com/blog
@@ -288,12 +288,12 @@ end
 ```
 
 Install the separate `feedbag` gem for this recipe; it is not a SimpleRSS runtime
-dependency. The [Feedbag example](examples/feedbag.rb) and integration test cover
+dependency. The [Feedbag example](https://github.com/cardmagic/simple-rss/blob/master/examples/feedbag.rb) and integration test cover
 this workflow. Feedbag owns its discovery transport, URL heuristics, and error
 handling; SimpleRSS's network policy applies only to the subsequent `fetch`.
 The built-in API provides candidate metadata and explicit error/limit semantics
 for applications that need them. Its acceptance corpus is in
-[test/data/discovery.html](test/data/discovery.html), with discovery and transport
+[test/data/discovery.html](https://github.com/cardmagic/simple-rss/blob/master/test/data/discovery.html), with discovery and transport
 cases under `test/base/`.
 
 ### Accessing Feed Data
@@ -481,7 +481,7 @@ options raise `ArgumentError`.
 
 For migration, replace format-specific expressions such as
 `item[:link_alternate] || item[:link]` with `entry.url`, while retaining
-`entry.raw` for existing custom fields. The runnable [digest example](examples/digest.rb)
+`entry.raw` for existing custom fields. The runnable [digest example](https://github.com/cardmagic/simple-rss/blob/master/examples/digest.rb)
 reads all three formats without testing which one it received:
 
 ```bash
@@ -802,4 +802,4 @@ Inspired by [Blagg](http://www.raelity.org/lang/perl/blagg) by Rael Dornfest.
 
 ## License
 
-This library is released under the terms of the [GNU LGPL](LICENSE).
+This library is released under the terms of the [GNU LGPL](https://github.com/cardmagic/simple-rss/blob/master/LICENSE).

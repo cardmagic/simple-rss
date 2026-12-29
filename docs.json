@@ -1,0 +1,10 @@
+{
+  "$schema": "https://context7.com/schema/docs7.json",
+  "name": "SimpleRSS",
+  "colors": { "primary": "#F26522" },
+  "navigation": {
+    "groups": [
+      { "group": "Guide", "pages": ["README", "CHANGELOG"] }
+    ]
+  }
+}
