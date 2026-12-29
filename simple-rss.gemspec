@@ -4,7 +4,7 @@ Gem::Specification.new do |s|
   s.summary = "A flexible RSS, Atom, and JSON Feed reader for Ruby."
   s.email = "lucas@rufy.com"
   s.homepage = "https://github.com/cardmagic/simple-rss"
-  s.metadata["documentation_uri"] = "https://cardmagic-simple-rss.docs7.io"
+  s.metadata["documentation_uri"] = "https://simple-rss.lucascarlson.net"
   s.metadata["changelog_uri"] = "https://github.com/cardmagic/simple-rss/blob/master/CHANGELOG.md"
   s.description = "Parse RSS, Atom, and JSON Feed with normalized entries, HTTP fetching, website feed discovery, and JSON/XML serialization."
   s.authors = ["Lucas Carlson"]
